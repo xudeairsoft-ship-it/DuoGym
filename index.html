@@ -2,322 +2,199 @@
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#090d16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DuoGym L4-L5" />
-  <meta name="description" content="Planificador y registro de entrenamiento de gimnasio en pareja con protección lumbar L4-L5." />
-  <title>DuoGym L4-L5 | Entrenamiento en Pareja</title>
-
-  <!-- Manifest PWA generado dinámicamente vía script + Icono Apple Touch SVG embebido -->
-  <link id="pwa-manifest" rel="manifest" href="" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Cpath d='M136 256h240M104 208v96M408 208v96M72 224v64M440 224v64' stroke='%2310b981' stroke-width='36' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='150' r='26' fill='%2338bdf8'/%3E%3C/svg%3E" />
-
-  <!-- Tailwind CSS -->
+  <title>DuoGym L4-L5 · Entrenamiento en Pareja</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            slate: {
-              850: '#151e32',
-              925: '#0b101d',
-              950: '#070a12',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
     body {
-      background-color: #070a12;
-      color: #f1f5f9;
       font-family: 'Inter', sans-serif;
-      overscroll-behavior-y: none;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+      background-color: #070a12;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
     }
-    /* Scrollbar limpio para móviles */
-    ::-webkit-scrollbar {
-      width: 4px;
-      height: 4px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 9999px;
-    }
-    .glass-header {
-      background: rgba(11, 16, 29, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .glass-nav {
-      background: rgba(11, 16, 29, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="min-h-screen flex flex-col pb-36 selection:bg-emerald-500/30">
 
-  <!-- CABECERA SUPERIOR STICKY: Título, Estado Sync, Sala Compartida y Selector de Perfil -->
-  <header class="sticky top-0 z-40 glass-header border-b border-slate-800/80 px-4 py-3">
-    <div class="max-w-2xl mx-auto flex flex-col gap-2.5">
-      <!-- Fila 1: Logo + Sala Compartida + Estado Online -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-            <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11" />
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <h1 class="text-base font-extrabold tracking-tight text-white">DuoGym</h1>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">L4-L5 Safe</span>
-            </div>
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
-              <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              <span id="sync-status-text">Conectando...</span>
-            </div>
+  <!-- ==================== CABECERA SUPERIOR Y SINCRONIZACIÓN ==================== -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 font-extrabold shadow-lg shadow-emerald-500/20">
+          L4·5
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">DuoGym L4-L5</h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="sync-status-text">Iniciando...</span>
           </div>
         </div>
-
-        <!-- Botón Código de Sala en Pareja -->
-        <button id="btn-room-modal" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-200 active:scale-95 transition">
-          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-          </svg>
-          <span>Sala: <strong id="header-room-code" class="text-sky-400 font-mono">PAREJA-01</strong></span>
-        </button>
       </div>
 
-      <!-- Fila 2: Selector Rápido de Perfil Activo (Perfil 1 / Perfil 2) -->
-      <div class="grid grid-cols-2 gap-2 bg-slate-900/90 p-1 rounded-2xl border border-slate-800">
-        <button id="btn-select-p1" onclick="switchActiveProfile('p1')" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-all">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50"></span>
-          <span id="label-p1-name" class="truncate">Perfil 1</span>
-        </button>
-        <button id="btn-select-p2" onclick="switchActiveProfile('p2')" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-all">
-          <span class="w-2.5 h-2.5 rounded-full bg-violet-400 shadow-sm shadow-violet-400/50"></span>
-          <span id="label-p2-name" class="truncate">Perfil 2</span>
-        </button>
-      </div>
+      <!-- Botón de Sala Compartida Online -->
+      <button id="btn-room-modal" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700/80 px-3 py-2 rounded-2xl text-xs font-semibold text-slate-200 transition active:scale-95">
+        <span class="text-sky-400">🔗</span>
+        <span>Sala: <strong id="header-room-code" class="text-white font-mono">PAREJA-01</strong></span>
+      </button>
+    </div>
+
+    <!-- SELECTOR DE PERFIL ACTIVO EN ESTE DISPOSITIVO -->
+    <div class="max-w-2xl mx-auto mt-3 grid grid-cols-2 gap-2 bg-slate-900/90 p-1 rounded-2xl border border-slate-800">
+      <button id="btn-select-p1" onclick="switchActiveProfile('p1')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold transition-all">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span id="label-p1-name" class="truncate">Perfil 1</span>
+      </button>
+      <button id="btn-select-p2" onclick="switchActiveProfile('p2')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold transition-all">
+        <span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span>
+        <span id="label-p2-name" class="truncate">Perfil 2</span>
+      </button>
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="max-w-2xl mx-auto px-4 pt-4">
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 space-y-5">
 
-    <!-- ==================== SECCIÓN 1: CALENDARIO COMPARTIDO ==================== -->
+    <!-- SECCIÓN 1: CALENDARIO COMPARTIDO -->
     <section id="view-calendar" class="space-y-4">
-      <!-- Tarjeta Resumen + Navegación del Mes -->
-      <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-4 shadow-xl">
-        <div class="flex items-center justify-between mb-4">
-          <button id="btn-prev-month" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-200 active:scale-95 transition" aria-label="Mes anterior">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-          </button>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <button id="btn-prev-month" class="w-10 h-10 rounded-2xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-200 font-bold active:scale-95">‹</button>
           <div class="text-center">
-            <h2 id="calendar-month-title" class="text-lg font-extrabold text-white capitalize">Diciembre 2026</h2>
-            <p class="text-xs text-slate-400">Toca un día para planificar o entrenar</p>
+            <h2 id="calendar-month-title" class="text-base font-extrabold text-white capitalize">Mes Año</h2>
+            <p class="text-[11px] text-slate-400">Toca un día para generar rutina (60-75 min)</p>
           </div>
-          <button id="btn-next-month" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-200 active:scale-95 transition" aria-label="Mes siguiente">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-          </button>
+          <button id="btn-next-month" class="w-10 h-10 rounded-2xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-200 font-bold active:scale-95">›</button>
         </div>
 
-        <!-- Días de la semana -->
-        <div class="grid grid-cols-7 gap-1 text-center mb-2">
-          <span class="text-[11px] font-bold text-slate-500">LUN</span>
-          <span class="text-[11px] font-bold text-slate-500">MAR</span>
-          <span class="text-[11px] font-bold text-slate-500">MIÉ</span>
-          <span class="text-[11px] font-bold text-slate-500">JUE</span>
-          <span class="text-[11px] font-bold text-slate-500">VIE</span>
-          <span class="text-[11px] font-bold text-slate-500">SÁB</span>
-          <span class="text-[11px] font-bold text-slate-500">DOM</span>
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 mb-1.5">
+          <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
         </div>
-
-        <!-- Cuadrícula de días -->
         <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
       </div>
 
-      <!-- Detalle / Planificador del Día Seleccionado -->
-      <div id="selected-day-container" class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 sm:p-5 shadow-xl space-y-4">
-        <!-- Se renderiza dinámicamente según si el día tiene rutina guardada o está vacío -->
-      </div>
+      <!-- Panel del Día Seleccionado -->
+      <div id="selected-day-container" class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 shadow-xl space-y-4"></div>
     </section>
 
-    <!-- ==================== SECCIÓN 2: FULL BODY PROTECCIÓN L4-L5 ==================== -->
+    <!-- SECCIÓN 2: FULL BODY BAJO IMPACTO L4-L5 -->
     <section id="view-fullbody" class="hidden space-y-4">
-      <!-- Banner Informativo Biomecánico L4-L5 -->
-      <div class="bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-3xl p-4 sm:p-5 shadow-xl">
+      <div class="bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-3xl p-4 shadow-xl space-y-3">
         <div class="flex items-start gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center shrink-0 mt-0.5">
-            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
+          <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0 text-lg">
+            🛡️
           </div>
-          <div class="space-y-1">
-            <h2 class="text-base sm:text-lg font-extrabold text-white">Full Body · Protección L4-L5</h2>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Rutinas globales de bajo impacto diseñadas para <strong class="text-emerald-400">eliminar la compresión axial y el cizallamiento lumbar</strong>. Todos los ejercicios cuentan con apoyo de espalda, apoyo pectoral o tracción descompresiva.
+          <div>
+            <h2 class="text-base font-extrabold text-white">Full Body · Protección Lumbar L4-L5</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              Rutinas diseñadas sin compresión axial ni cizallamiento sobre las vértebras <strong>L4 y L5</strong>: prioridad a apoyos pectorales, bancos con respaldo, poleas y estabilidad del core.
             </p>
           </div>
         </div>
 
-        <!-- Selector de Circuito Full Body (A o B) -->
-        <div class="grid grid-cols-2 gap-2 mt-4">
+        <div class="grid grid-cols-2 gap-2 pt-1">
           <button id="btn-fb-a" onclick="selectFullBodyRoutine('fb_a')" class="py-2.5 px-3 rounded-2xl text-xs font-bold border transition text-center">
-            Circuito A · Empuje y Tracción
+            Circuito A (Empuje/Tracción)
           </button>
           <button id="btn-fb-b" onclick="selectFullBodyRoutine('fb_b')" class="py-2.5 px-3 rounded-2xl text-xs font-bold border transition text-center">
-            Circuito B · Cadena Posterior Segura
+            Circuito B (Cadena Posterior)
           </button>
         </div>
       </div>
 
-      <!-- Lista de Ejercicios Full Body con Registro de Peso por Perfil -->
       <div id="fullbody-exercises-list" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== SECCIÓN 3: HISTORIAL Y PROGRESO POR PERFIL ==================== -->
+    <!-- SECCIÓN 3: HISTORIAL DE PESOS Y CONFIGURACIÓN DE PERFILES -->
     <section id="view-history" class="hidden space-y-4">
-      <!-- Configuración de Nombres de Perfiles + Código Compartido -->
-      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 sm:p-5 space-y-4">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 shadow-xl space-y-3">
+        <h2 class="text-base font-extrabold text-white">Nombres de la Pareja</h2>
+        <p class="text-xs text-slate-400">Personaliza ambos perfiles. Los cambios se sincronizan en tiempo real.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] font-bold text-emerald-400 block mb-1">Nombre Perfil 1</label>
+            <input id="input-name-p1" type="text" placeholder="Ej. Carlos" class="w-full bg-slate-950 border border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-violet-400 block mb-1">Nombre Perfil 2</label>
+            <input id="input-name-p2" type="text" placeholder="Ej. Laura" class="w-full bg-slate-950 border border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-violet-500" />
+          </div>
+        </div>
+        <button onclick="saveProfileNames()" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white transition active:scale-[0.99]">
+          Guardar Nombres en la Sala
+        </button>
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 shadow-xl space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base font-extrabold text-white">Perfiles de la Pareja</h2>
-            <p class="text-xs text-slate-400">Personaliza vuestros nombres (se sincroniza online)</p>
+            <h2 class="text-base font-extrabold text-white">Historial de Cargas</h2>
+            <p class="text-xs text-slate-400">Mostrando pesos guardados del perfil activo</p>
           </div>
           <span id="badge-active-profile-history" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-            Viendo: Perfil 1
+            Perfil 1
           </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
-            <label class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5 mb-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Perfil 1
-            </label>
-            <div class="flex gap-2">
-              <input id="input-name-p1" type="text" maxlength="18" placeholder="Ej. Carlos" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
-            </div>
-          </div>
-          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3">
-            <label class="text-[11px] font-bold uppercase tracking-wider text-violet-400 flex items-center gap-1.5 mb-1.5">
-              <span class="w-2 h-2 rounded-full bg-violet-400"></span> Perfil 2
-            </label>
-            <div class="flex gap-2">
-              <input id="input-name-p2" type="text" maxlength="18" placeholder="Ej. Laura" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-violet-500" />
-            </div>
-          </div>
-        </div>
-        <button onclick="saveProfileNames()" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white active:scale-[0.99] transition">
-          Guardar Nombres en Sala Compartida
-        </button>
-      </div>
+        <input id="input-search-history" oninput="renderHistoryView()" type="text" placeholder="Filtrar por ejercicio..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-sky-500" />
 
-      <!-- Buscador / Filtro de Historial de Pesos del Perfil Activo -->
-      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-extrabold text-white">Cargas Registradas</h3>
-            <p class="text-xs text-slate-400">Últimos pesos y evolución del perfil seleccionado</p>
-          </div>
-        </div>
-        <input id="input-search-history" type="text" oninput="renderHistoryView()" placeholder="Buscar ejercicio (ej. Prensa, Jalón, Press)..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-        <div id="history-records-list" class="space-y-2.5 pt-1"></div>
+        <div id="history-records-list" class="space-y-2.5 max-h-[26rem] overflow-y-auto pr-1"></div>
       </div>
     </section>
-
   </main>
 
-  <!-- TEMPORIZADOR DE DESCANSO FLOTANTE ENTRE SERIES -->
-  <div id="rest-timer-bar" class="fixed bottom-20 left-3 right-3 z-40 max-w-2xl mx-auto">
-    <div class="bg-slate-900/95 border border-slate-700/90 rounded-2xl px-4 py-2.5 shadow-2xl flex items-center justify-between gap-2 backdrop-blur-md">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-        <div>
-          <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">Descanso entre series</span>
-          <span id="timer-display" class="text-base font-mono font-extrabold text-white">01:30</span>
-        </div>
+  <!-- ==================== TEMPORIZADOR DE DESCANSO FLOTANTE ==================== -->
+  <div class="fixed bottom-16 left-0 right-0 z-20 px-4 pointer-events-none">
+    <div class="max-w-2xl mx-auto bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-2xl px-3.5 py-2 shadow-2xl flex items-center justify-between gap-2 pointer-events-auto">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-slate-400">Descanso:</span>
+        <span id="timer-display" class="text-base font-mono font-extrabold text-white">01:30</span>
       </div>
       <div class="flex items-center gap-1.5">
-        <button onclick="startRestTimer(60)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 active:scale-95">60s</button>
-        <button onclick="startRestTimer(90)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 active:scale-95">90s</button>
-        <button id="btn-timer-toggle" onclick="toggleRestTimer()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold active:scale-95">Iniciar</button>
-        <button onclick="resetRestTimer()" class="p-1.5 rounded-xl bg-slate-800 text-slate-400 hover:text-white active:scale-95" aria-label="Reiniciar temporizador">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-        </button>
+        <button onclick="startRestTimer(60)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200 active:scale-95">60s</button>
+        <button onclick="startRestTimer(90)" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200 active:scale-95">90s</button>
+        <button id="btn-timer-toggle" onclick="toggleRestTimer()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold active:scale-95">Iniciar</button>
+        <button onclick="resetRestTimer()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 active:scale-95">↺</button>
       </div>
     </div>
   </div>
 
-  <!-- NAVEGACIÓN INFERIOR FIJA (TAB BAR MÓVIL) -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-slate-800/90">
-    <div class="max-w-2xl mx-auto grid grid-cols-3 h-16">
-      <button id="nav-calendar" onclick="switchTab('calendar')" class="flex flex-col items-center justify-center gap-1 text-emerald-400 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-        <span class="text-[11px] font-bold">Calendario</span>
+  <!-- ==================== BARRA DE NAVEGACIÓN INFERIOR ==================== -->
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-slate-800/90 px-2 py-1.5">
+    <div class="max-w-2xl mx-auto grid grid-cols-3 gap-1">
+      <button id="nav-calendar" onclick="switchTab('calendar')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-emerald-400 transition">
+        <span class="text-lg leading-none">📅</span>
+        <span class="text-[11px] font-bold mt-1">Calendario</span>
       </button>
-
-      <button id="nav-fullbody" onclick="switchTab('fullbody')" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
-        <span class="text-[11px] font-bold">Full Body L4-L5</span>
+      <button id="nav-fullbody" onclick="switchTab('fullbody')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+        <span class="text-lg leading-none">🛡️</span>
+        <span class="text-[11px] font-bold mt-1">Full Body L4-L5</span>
       </button>
-
-      <button id="nav-history" onclick="switchTab('history')" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-        <span class="text-[11px] font-bold">Pesos y Perfiles</span>
+      <button id="nav-history" onclick="switchTab('history')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+        <span class="text-lg leading-none">🏋️</span>
+        <span class="text-[11px] font-bold mt-1">Pesos y Perfiles</span>
       </button>
     </div>
   </nav>
 
-  <!-- MODAL DE SALA COMPARTIDA EN PAREJA -->
-  <div id="room-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+  <!-- ==================== MODAL DE SALA COMPARTIDA EN PAREJA + CONFIGURACIÓN FIREBASE ==================== -->
+  <div id="room-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl my-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold text-white">Sincronización en Pareja</h3>
         <button onclick="closeRoomModal()" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">✕</button>
       </div>
       <p class="text-xs text-slate-300 leading-relaxed">
-        Introduce el mismo <strong class="text-sky-400">Código de Sala</strong> en ambos teléfonos (Android o iPhone) para compartir en tiempo real el calendario, los entrenamientos y los perfiles.
+        Introduce el mismo <strong class="text-sky-400">Código de Sala</strong> en Android e iPhone para compartir el calendario, rutinas y registros de peso en tiempo real bajo el nodo <code class="text-emerald-400">salas/{codigo}</code>.
       </p>
       <div class="space-y-2">
         <label class="text-xs font-bold text-slate-400">Código de Sala Compartida</label>
@@ -326,9 +203,25 @@
           <button onclick="copyRoomCode()" class="px-3.5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200">Copiar</button>
         </div>
       </div>
-      <div class="flex gap-2 pt-1">
-        <button onclick="generateRandomRoom()" class="flex-1 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Crear Código Nuevo</button>
-        <button onclick="applyRoomCode()" class="flex-1 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-xs font-extrabold text-slate-950">Conectar Sala</button>
+      <div class="flex gap-2">
+        <button onclick="generateRandomRoom()" class="flex-1 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Crear Código Nuevo</button>
+        <button onclick="applyRoomCode()" class="flex-1 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-xs font-extrabold text-slate-950">Conectar Sala</button>
+      </div>
+
+      <!-- Configuración rápida de Firebase Realtime Database desde la interfaz -->
+      <div class="border-t border-slate-800 pt-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold text-emerald-400">Configuración Firebase Realtime Database</label>
+          <span class="text-[10px] text-slate-400">Opcional (guardado local)</span>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-snug">
+          Pega aquí la URL de tu Realtime Database (<code class="text-slate-300">https://tu-proyecto.firebaseio.com</code>) o el bloque JSON de <code class="text-slate-300">firebaseConfig</code>:
+        </p>
+        <textarea id="input-firebase-config" rows="3" placeholder='{"apiKey": "...", "databaseURL": "https://tu-app-default-rtdb.firebaseio.com", "projectId": "..."}' class="w-full bg-slate-950 border border-slate-700 rounded-2xl px-3 py-2 text-[11px] font-mono text-slate-200 focus:outline-none focus:border-emerald-500"></textarea>
+        <div class="flex gap-2">
+          <button onclick="clearSavedFirebaseConfig()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-300">Restaurar defecto</button>
+          <button onclick="saveFirebaseConfigFromUI()" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">Guardar y Conectar Online</button>
+        </div>
       </div>
     </div>
   </div>
@@ -336,13 +229,29 @@
   <!-- NOTIFICACIÓN TOAST PERSONALIZADA (SIN ALERT) -->
   <div id="toast-container" class="fixed top-20 left-4 right-4 z-50 max-w-md mx-auto pointer-events-none flex flex-col gap-2"></div>
 
-  <!-- ==================== SCRIPTS DE APLICACIÓN Y FIREBASE ==================== -->
+  <!-- ==================== SCRIPTS DE APLICACIÓN Y FIREBASE REALTIME DATABASE ==================== -->
   <script type="module">
-    import { initializeApp } from "https://dougym-15ded-default-rtdb.europe-west1.firebasedatabase.app/";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://dougym-15ded-default-rtdb.europe-west1.firebasedatabase.app/";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://dougym-15ded-default-rtdb.europe-west1.firebasedatabase.app/";
+    import { initializeApp, deleteApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue, off } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // 1. CONFIGURACIÓN PWA EMBEDDED MANIFEST (Permite "Añadir a pantalla de inicio" en Android/iOS)
+    // =========================================================================
+    // 1. PEGA AQUÍ TUS CLAVES DE FIREBASE REALTIME DATABASE
+    // =========================================================================
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "PEGA_AQUI_TU_API_KEY",
+      authDomain: "tu-proyecto.firebaseapp.com",
+      databaseURL: "https://tu-proyecto-default-rtdb.firebaseio.com",
+      projectId: "tu-proyecto",
+      storageBucket: "tu-proyecto.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:0000000000000000"
+    };
+    // =========================================================================
+
+    const LOCAL_STORAGE_DATA_PREFIX = 'duogym_l4l5_room_data_';
+    const LOCAL_STORAGE_FB_CFG = 'duogym_l4l5_firebase_cfg';
+
+    // 2. CONFIGURACIÓN PWA EMBEDDED MANIFEST
     (function setupPWAManifest() {
       const manifest = {
         name: "DuoGym L4-L5 - Entrenamiento en Pareja",
@@ -364,11 +273,17 @@
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
       const manifestURL = URL.createObjectURL(blob);
-      document.getElementById('pwa-manifest').setAttribute('href', manifestURL);
+      let manifestEl = document.getElementById('pwa-manifest');
+      if (!manifestEl) {
+        manifestEl = document.createElement('link');
+        manifestEl.id = 'pwa-manifest';
+        manifestEl.rel = 'manifest';
+        document.head.appendChild(manifestEl);
+      }
+      manifestEl.setAttribute('href', manifestURL);
     })();
 
-    // 2. BASE DE DATOS BIOMECÁNICA DE EJERCICIOS SEGUROS (PROTECCIÓN L4-L5)
-    // Todos los ejercicios evitan compresión axial sobre la columna y carga en flexión lumbar.
+    // 3. BASE DE DATOS BIOMECÁNICA DE EJERCICIOS SEGUROS (PROTECCIÓN L4-L5)
     const EXERCISE_CATALOG = {
       pecho: {
         label: "Pecho",
@@ -512,7 +427,6 @@
       }
     };
 
-    // Combinaciones predefinidas de 2 músculos complementarios
     const MUSCLE_COMBOS = [
       { id: "pecho_triceps", label: "Pecho + Tríceps", m1: "pecho", m2: "triceps" },
       { id: "espalda_biceps", label: "Espalda + Bíceps", m1: "espalda", m2: "biceps" },
@@ -522,7 +436,6 @@
       { id: "pierna_core", label: "Pierna Segura + Core L4-L5", m1: "pierna_gluteo", m2: "core_seguro" }
     ];
 
-    // Rutinas Full Body dedicadas con protección L4-L5
     const FULL_BODY_ROUTINES = {
       fb_a: {
         title: "Circuito A · Full Body Empuje y Tracción Guiada",
@@ -552,85 +465,61 @@
       }
     };
 
-    // 3. ESTADO GLOBAL DE LA APLICACIÓN
+    // 4. ESTADO GLOBAL DE LA APLICACIÓN
     const now = new Date();
     const todayStr = formatDateKey(now.getFullYear(), now.getMonth(), now.getDate());
 
     const state = {
       roomCode: new URLSearchParams(window.location.search).get('sala') || 'PAREJA-01',
-      activeProfile: 'p1', // 'p1' o 'p2' (selección local en cada dispositivo)
+      activeProfile: 'p1',
       activeTab: 'calendar',
       currentYear: now.getFullYear(),
       currentMonth: now.getMonth(),
       selectedDate: todayStr,
       selectedFullBody: 'fb_a',
-      // Datos sincronizados online desde Firestore:
       sharedData: {
         profiles: {
           p1: { name: 'Perfil 1' },
           p2: { name: 'Perfil 2' }
         },
-        // calendarPlans: { "YYYY-MM-DD": { comboId, comboLabel, sets, reps, cardioType, cardioMinutes, totalMinutes, exercises: [...] } }
         calendarPlans: {},
-        // weightLogs: { p1: { [exerciseId]: { weight, notes, date, exerciseName } }, p2: { ... } }
         weightLogs: { p1: {}, p2: {} },
-        // weightHistory: [ { id, profile, exerciseId, exerciseName, weight, notes, date } ]
         weightHistory: []
       }
     };
 
-    // 4. INICIALIZACIÓN DE FIREBASE Y SINCRONIZACIÓN EN TIEMPO REAL
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let unsubscribeRoom = null;
+    // 5. INICIALIZACIÓN DE FIREBASE REALTIME DATABASE Y RESPALDO LOCAL
+    let rtdb = null;
+    let activeRoomRef = null;
+    let isFirebaseReady = false;
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'duogym-l4l5-app';
-
-    async function initFirebase() {
+    function getActiveFirebaseConfig() {
       try {
-        if (typeof __firebase_config === 'undefined') {
-          updateSyncStatus('offline', 'Modo Local (Sin config nube)');
-          renderAll();
-          return;
+        const savedRaw = localStorage.getItem(LOCAL_STORAGE_FB_CFG);
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && parsed.databaseURL) return parsed;
         }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-        currentUser = auth.currentUser;
-        subscribeToRoom(state.roomCode);
-      } catch (err) {
-        console.error("Error inicializando Firebase:", err);
-        updateSyncStatus('error', 'Error de conexión');
-        renderAll();
+      } catch (e) {
+        console.warn("Configuración Firebase guardada inválida:", e);
       }
+      return DEFAULT_FIREBASE_CONFIG;
     }
 
-    function subscribeToRoom(roomCode) {
-      if (!db || !currentUser) return;
-      if (unsubscribeRoom) unsubscribeRoom();
+    function hasValidFirebaseKeys(cfg) {
+      return Boolean(
+        cfg &&
+        cfg.databaseURL &&
+        !cfg.databaseURL.includes("tu-proyecto") &&
+        cfg.databaseURL.startsWith("https://")
+      );
+    }
 
-      const cleanCode = roomCode.trim().toUpperCase().replace(/[^A-Z0-9-_]/g, '') || 'PAREJA-01';
-      state.roomCode = cleanCode;
-      document.getElementById('header-room-code').textContent = cleanCode;
-      document.getElementById('input-room-code').value = cleanCode;
-
-      updateSyncStatus('syncing', 'Sincronizando sala...');
-
-      // Regla 1: Ruta estricta pública compartida para que ambos teléfonos accedan al mismo documento de sala
-      const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'gym_rooms', cleanCode);
-
-      unsubscribeRoom = onSnapshot(roomDocRef, (snap) => {
-        updateSyncStatus('online', 'Sincronizado en vivo');
-        if (snap.exists()) {
-          const data = snap.data();
+    function loadLocalRoomFallback(roomCode) {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_DATA_PREFIX + roomCode);
+        if (raw) {
+          const data = JSON.parse(raw);
           state.sharedData = {
             profiles: data.profiles || { p1: { name: 'Perfil 1' }, p2: { name: 'Perfil 2' } },
             calendarPlans: data.calendarPlans || {},
@@ -638,44 +527,184 @@
             weightHistory: Array.isArray(data.weightHistory) ? data.weightHistory : []
           };
         } else {
-          // Inicializar sala vacía en Firestore si es nueva
+          state.sharedData = {
+            profiles: { p1: { name: 'Perfil 1' }, p2: { name: 'Perfil 2' } },
+            calendarPlans: {},
+            weightLogs: { p1: {}, p2: {} },
+            weightHistory: []
+          };
+        }
+      } catch (e) {
+        console.error("Error leyendo respaldo local:", e);
+      }
+    }
+
+    function saveLocalRoomFallback(roomCode) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_DATA_PREFIX + roomCode, JSON.stringify(state.sharedData));
+      } catch (e) {
+        console.error("Error guardando respaldo local:", e);
+      }
+    }
+
+    async function initFirebaseRealtime() {
+      const cfg = getActiveFirebaseConfig();
+      const cfgTextarea = document.getElementById('input-firebase-config');
+      if (cfgTextarea && localStorage.getItem(LOCAL_STORAGE_FB_CFG)) {
+        cfgTextarea.value = localStorage.getItem(LOCAL_STORAGE_FB_CFG);
+      }
+
+      if (!hasValidFirebaseKeys(cfg)) {
+        isFirebaseReady = false;
+        rtdb = null;
+        loadLocalRoomFallback(state.roomCode);
+        updateSyncStatus('local', 'Modo Local (Pega claves Firebase)');
+        renderAll();
+        return;
+      }
+
+      try {
+        const existingApps = getApps();
+        for (const appInstance of existingApps) {
+          await deleteApp(appInstance);
+        }
+
+        const app = initializeApp(cfg);
+        rtdb = getDatabase(app);
+        isFirebaseReady = true;
+        subscribeToRoom(state.roomCode);
+      } catch (err) {
+        console.error("Error inicializando Firebase Realtime Database:", err);
+        isFirebaseReady = false;
+        loadLocalRoomFallback(state.roomCode);
+        updateSyncStatus('error', 'Error Firebase · Modo Local');
+        renderAll();
+      }
+    }
+
+    function subscribeToRoom(roomCode) {
+      const cleanCode = roomCode.trim().toUpperCase().replace(/[^A-Z0-9-_]/g, '') || 'PAREJA-01';
+      state.roomCode = cleanCode;
+      const headerCodeEl = document.getElementById('header-room-code');
+      const inputCodeEl = document.getElementById('input-room-code');
+      if (headerCodeEl) headerCodeEl.textContent = cleanCode;
+      if (inputCodeEl) inputCodeEl.value = cleanCode;
+
+      if (!isFirebaseReady || !rtdb) {
+        loadLocalRoomFallback(cleanCode);
+        updateSyncStatus('local', 'Modo Local (Sin nube)');
+        renderAll();
+        return;
+      }
+
+      if (activeRoomRef) {
+        off(activeRoomRef);
+      }
+
+      updateSyncStatus('syncing', 'Conectando a sala...');
+      activeRoomRef = ref(rtdb, `salas/${cleanCode}`);
+
+      onValue(activeRoomRef, (snapshot) => {
+        updateSyncStatus('online', 'Online Firebase');
+        if (snapshot.exists()) {
+          const data = snapshot.val();
+          state.sharedData = {
+            profiles: data.profiles || { p1: { name: 'Perfil 1' }, p2: { name: 'Perfil 2' } },
+            calendarPlans: data.calendarPlans || {},
+            weightLogs: data.weightLogs || { p1: {}, p2: {} },
+            weightHistory: Array.isArray(data.weightHistory) ? data.weightHistory : []
+          };
+          saveLocalRoomFallback(cleanCode);
+        } else {
+          loadLocalRoomFallback(cleanCode);
           persistSharedData();
         }
         renderAll();
       }, (error) => {
-        console.error("Error en onSnapshot:", error);
-        updateSyncStatus('error', 'Sin sincronización');
+        console.error("Error de lectura en Realtime Database:", error);
+        updateSyncStatus('error', 'Permiso denegado / Sin red');
+        loadLocalRoomFallback(cleanCode);
+        renderAll();
       });
     }
 
     async function persistSharedData() {
-      if (!db || !currentUser) {
+      saveLocalRoomFallback(state.roomCode);
+
+      if (!isFirebaseReady || !rtdb) {
         renderAll();
         return;
       }
+
       try {
-        const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'gym_rooms', state.roomCode);
-        await setDoc(roomDocRef, {
+        const roomRef = ref(rtdb, `salas/${state.roomCode}`);
+        await set(roomRef, {
           ...state.sharedData,
           updatedAt: new Date().toISOString()
-        }, { merge: true });
+        });
       } catch (err) {
-        console.error("Error guardando datos:", err);
-        showToast("No se pudo sincronizar con la nube.", "error");
+        console.error("Error escribiendo en Firebase Realtime Database:", err);
+        showToast("Guardado en móvil, pero falló la subida a Firebase.", "error");
       }
     }
 
     function updateSyncStatus(status, text) {
       const dot = document.getElementById('sync-dot');
       const label = document.getElementById('sync-status-text');
-      label.textContent = text;
-      dot.className = 'w-2 h-2 rounded-full ';
-      if (status === 'online') dot.className += 'bg-emerald-400';
-      else if (status === 'syncing') dot.className += 'bg-amber-400 animate-pulse';
-      else dot.className += 'bg-rose-500';
+      if (label) label.textContent = text;
+      if (dot) {
+        dot.className = 'w-2 h-2 rounded-full ';
+        if (status === 'online') dot.className += 'bg-emerald-400 shadow-sm shadow-emerald-400/60';
+        else if (status === 'syncing') dot.className += 'bg-sky-400 animate-pulse';
+        else if (status === 'local') dot.className += 'bg-amber-400';
+        else dot.className += 'bg-rose-500';
+      }
     }
 
-    // 5. UTILIDADES DE FECHA Y CÁLCULO DE DURACIÓN (60-75 MIN)
+    window.saveFirebaseConfigFromUI = async function() {
+      const inputEl = document.getElementById('input-firebase-config');
+      const raw = inputEl ? inputEl.value.trim() : '';
+      if (!raw) {
+        showToast("Pega la URL o el objeto JSON de Firebase", "error");
+        return;
+      }
+
+      try {
+        let cfgObj = null;
+        if (raw.startsWith("https://")) {
+          cfgObj = { databaseURL: raw.replace(/\/$/, "") };
+        } else {
+          const cleaned = raw
+            .replace(/^(const|let|var)\s+\w+\s*=\s*/, '')
+            .replace(/;$/, '')
+            .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+          cfgObj = JSON.parse(cleaned);
+        }
+
+        if (!cfgObj || !cfgObj.databaseURL) {
+          showToast("Falta el campo databaseURL en la configuración", "error");
+          return;
+        }
+
+        localStorage.setItem(LOCAL_STORAGE_FB_CFG, JSON.stringify(cfgObj));
+        closeRoomModal();
+        showToast("Conectando con Firebase Realtime Database...", "emerald");
+        await initFirebaseRealtime();
+      } catch (err) {
+        console.error(err);
+        showToast("Formato inválido. Pega la URL https://... o el JSON completo", "error");
+      }
+    };
+
+    window.clearSavedFirebaseConfig = async function() {
+      localStorage.removeItem(LOCAL_STORAGE_FB_CFG);
+      const inputEl = document.getElementById('input-firebase-config');
+      if (inputEl) inputEl.value = '';
+      await initFirebaseRealtime();
+      showToast("Configuración personalizada eliminada", "sky");
+    };
+
+    // 6. UTILIDADES DE FECHA Y CÁLCULO DE DURACIÓN (60-75 MIN)
     function formatDateKey(year, month, day) {
       const m = String(month + 1).padStart(2, '0');
       const d = String(day).padStart(2, '0');
@@ -693,12 +722,11 @@
     }
 
     function calculateEstimatedDuration(sets, cardioMinutes) {
-      // 6 ejercicios * sets * ~2.4 min (ejecución controlada L4-L5 + descanso 90s) + calentamiento 6 min + cardio
       const strengthMinutes = Math.round(6 * Number(sets) * 2.35) + 6;
       return strengthMinutes + Number(cardioMinutes);
     }
 
-    // 6. ACCIONES DE INTERFAZ Y PERFILES
+    // 7. ACCIONES DE INTERFAZ Y PERFILES
     window.switchActiveProfile = function(profileKey) {
       state.activeProfile = profileKey;
       renderProfileSelector();
@@ -714,6 +742,7 @@
       ['calendar', 'fullbody', 'history'].forEach(t => {
         const viewEl = document.getElementById(`view-${t}`);
         const navEl = document.getElementById(`nav-${t}`);
+        if (!viewEl || !navEl) return;
         if (t === tabName) {
           viewEl.classList.remove('hidden');
           navEl.classList.remove('text-slate-400');
@@ -728,8 +757,8 @@
     };
 
     window.saveProfileNames = async function() {
-      const n1 = document.getElementById('input-name-p1').value.trim() || 'Perfil 1';
-      const n2 = document.getElementById('input-name-p2').value.trim() || 'Perfil 2';
+      const n1 = document.getElementById('input-name-p1')?.value.trim() || 'Perfil 1';
+      const n2 = document.getElementById('input-name-p2')?.value.trim() || 'Perfil 2';
       state.sharedData.profiles.p1.name = n1;
       state.sharedData.profiles.p2.name = n2;
       renderProfileSelector();
@@ -738,41 +767,46 @@
       showToast("Nombres actualizados para ambos dispositivos", "emerald");
     };
 
-    // Modal Sala Compartida
-    document.getElementById('btn-room-modal').addEventListener('click', () => {
-      document.getElementById('room-modal').classList.remove('hidden');
+    // Modal Sala Compartida (con comprobación segura de elementos del DOM)
+    document.getElementById('btn-room-modal')?.addEventListener('click', () => {
+      document.getElementById('room-modal')?.classList.remove('hidden');
     });
     window.closeRoomModal = function() {
-      document.getElementById('room-modal').classList.add('hidden');
+      document.getElementById('room-modal')?.classList.add('hidden');
     };
     window.generateRandomRoom = function() {
       const rand = Math.floor(1000 + Math.random() * 9000);
-      document.getElementById('input-room-code').value = `GYM-${rand}`;
+      const inputEl = document.getElementById('input-room-code');
+      if (inputEl) inputEl.value = `GYM-${rand}`;
     };
     window.copyRoomCode = function() {
       const input = document.getElementById('input-room-code');
+      if (!input) return;
       input.select();
       document.execCommand('copy');
       showToast("Código de sala copiado", "sky");
     };
     window.applyRoomCode = function() {
-      const code = document.getElementById('input-room-code').value.trim().toUpperCase();
+      const code = document.getElementById('input-room-code')?.value.trim().toUpperCase();
       if (!code) return;
       closeRoomModal();
       subscribeToRoom(code);
       showToast(`Conectado a sala ${code}`, "sky");
     };
 
-    // 7. RENDERIZADO DE SELECTOR DE PERFIL
+    // 8. RENDERIZADO DE SELECTOR DE PERFIL
     function renderProfileSelector() {
       const p1Name = state.sharedData.profiles.p1?.name || 'Perfil 1';
       const p2Name = state.sharedData.profiles.p2?.name || 'Perfil 2';
 
-      document.getElementById('label-p1-name').textContent = p1Name;
-      document.getElementById('label-p2-name').textContent = p2Name;
+      const l1 = document.getElementById('label-p1-name');
+      const l2 = document.getElementById('label-p2-name');
+      if (l1) l1.textContent = p1Name;
+      if (l2) l2.textContent = p2Name;
 
       const btn1 = document.getElementById('btn-select-p1');
       const btn2 = document.getElementById('btn-select-p2');
+      if (!btn1 || !btn2) return;
 
       if (state.activeProfile === 'p1') {
         btn1.className = "flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-sm transition-all";
@@ -783,8 +817,8 @@
       }
     }
 
-    // 8. RENDERIZADO DEL CALENDARIO MENSUAL Y PLANIFICADOR DIARIO
-    document.getElementById('btn-prev-month').addEventListener('click', () => {
+    // 9. RENDERIZADO DEL CALENDARIO MENSUAL Y PLANIFICADOR DIARIO
+    document.getElementById('btn-prev-month')?.addEventListener('click', () => {
       state.currentMonth--;
       if (state.currentMonth < 0) {
         state.currentMonth = 11;
@@ -793,7 +827,7 @@
       renderCalendarGrid();
     });
 
-    document.getElementById('btn-next-month').addEventListener('click', () => {
+    document.getElementById('btn-next-month')?.addEventListener('click', () => {
       state.currentMonth++;
       if (state.currentMonth > 11) {
         state.currentMonth = 0;
@@ -804,13 +838,14 @@
 
     function renderCalendarGrid() {
       const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-      document.getElementById('calendar-month-title').textContent = `${monthNames[state.currentMonth]} ${state.currentYear}`;
+      const titleEl = document.getElementById('calendar-month-title');
+      if (titleEl) titleEl.textContent = `${monthNames[state.currentMonth]} ${state.currentYear}`;
 
       const grid = document.getElementById('calendar-grid');
+      if (!grid) return;
       grid.innerHTML = '';
 
       const firstDay = new Date(state.currentYear, state.currentMonth, 1);
-      // Ajustar domingo (0) a índice 6 para que la semana empiece en Lunes
       let startWeekday = firstDay.getDay() - 1;
       if (startWeekday < 0) startWeekday = 6;
 
@@ -857,6 +892,7 @@
 
     function renderSelectedDayPanel() {
       const container = document.getElementById('selected-day-container');
+      if (!container) return;
       const plan = state.sharedData.calendarPlans[state.selectedDate];
       const humanDate = formatHumanDate(state.selectedDate);
       const activeProfileObj = state.sharedData.profiles[state.activeProfile];
@@ -864,7 +900,6 @@
       const profileBadgeColor = state.activeProfile === 'p1' ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' : 'text-violet-400 bg-violet-500/15 border-violet-500/30';
 
       if (!plan) {
-        // FORMULARIO CONFIGURADOR DE ENTRENAMIENTO DEL DÍA (2 músculos complementarios + reps + cardio 60-75 min)
         const defaultSets = 3;
         const defaultCardio = 20;
         const estDuration = calculateEstimatedDuration(defaultSets, defaultCardio);
@@ -881,7 +916,6 @@
           </div>
 
           <div class="space-y-3">
-            <!-- Selección de 2 Músculos Complementarios -->
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1.5">1. Elige 2 Músculos Complementarios (3 ejercicios c/u)</label>
               <select id="plan-combo" class="w-full bg-slate-950 border border-slate-700 rounded-2xl px-3.5 py-3 text-sm font-semibold text-white focus:outline-none focus:border-emerald-500">
@@ -889,7 +923,6 @@
               </select>
             </div>
 
-            <!-- Series y Rango de Repeticiones -->
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1.5">2. Series por ejercicio</label>
@@ -908,7 +941,6 @@
               </div>
             </div>
 
-            <!-- Cardio Bajo Impacto L4-L5 -->
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1.5">4. Cardio Bajo Impacto</label>
@@ -939,7 +971,6 @@
           </div>
         `;
       } else {
-        // VISTA DE ENTRENAMIENTO GUARDADO DEL DÍA + REGISTRO DE PESOS PARA EL PERFIL ACTIVO
         const profileLogs = state.sharedData.weightLogs[state.activeProfile] || {};
 
         container.innerHTML = `
@@ -962,7 +993,6 @@
             </div>
           </div>
 
-          <!-- Bloque Cardio Programado -->
           <div class="bg-sky-950/30 border border-sky-500/30 rounded-2xl p-3 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <span class="text-lg">🫀</span>
@@ -974,7 +1004,6 @@
             <span class="text-[11px] font-bold text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded-lg">Sin impacto L4-L5</span>
           </div>
 
-          <!-- Listado de los 6 Ejercicios (3 + 3) -->
           <div class="space-y-3">
             ${plan.exercises.map((ex, idx) => renderExerciseWeightCard(ex, idx + 1, plan.sets, plan.reps, profileLogs[ex.id])).join('')}
           </div>
@@ -1001,17 +1030,16 @@
     };
 
     window.generateAndSaveDayPlan = async function() {
-      const comboId = document.getElementById('plan-combo').value;
-      const sets = document.getElementById('plan-sets').value;
-      const reps = document.getElementById('plan-reps').value;
-      const cardioType = document.getElementById('plan-cardio-type').value;
-      const cardioMinutes = Number(document.getElementById('plan-cardio-mins').value);
+      const comboId = document.getElementById('plan-combo')?.value;
+      const sets = document.getElementById('plan-sets')?.value || '3';
+      const reps = document.getElementById('plan-reps')?.value || '10-12 reps';
+      const cardioType = document.getElementById('plan-cardio-type')?.value || 'Elíptica suave';
+      const cardioMinutes = Number(document.getElementById('plan-cardio-mins')?.value || 20);
 
       const combo = MUSCLE_COMBOS.find(c => c.id === comboId) || MUSCLE_COMBOS[0];
       const group1 = EXERCISE_CATALOG[combo.m1];
       const group2 = EXERCISE_CATALOG[combo.m2];
 
-      // 3 ejercicios del músculo 1 + 3 ejercicios del músculo 2 = 6 ejercicios seguros
       const combinedExercises = [
         ...group1.exercises.slice(0, 3).map(e => ({ ...e, groupLabel: group1.label })),
         ...group2.exercises.slice(0, 3).map(e => ({ ...e, groupLabel: group2.label }))
@@ -1044,7 +1072,7 @@
       showToast("Plan del día liberado para reconfigurar", "sky");
     };
 
-    // 9. TARJETA DE EJERCICIO CON ÚLTIMO PESO Y GUARDADO POR PERFIL
+    // 10. TARJETA DE EJERCICIO CON ÚLTIMO PESO Y GUARDADO POR PERFIL
     function renderExerciseWeightCard(ex, indexNum, setsText, repsText, lastLog) {
       const lastWeightDisplay = lastLog && lastLog.weight !== undefined && lastLog.weight !== ''
         ? `Último peso usado: <strong class="text-white">${lastLog.weight} kg</strong> (${lastLog.date || 'previo'})`
@@ -1069,17 +1097,14 @@
             </div>
           </div>
 
-          <!-- Consejo de Seguridad L4-L5 -->
           <p class="text-[11px] text-slate-400 bg-slate-900/90 border-l-2 border-emerald-500 pl-2.5 py-1.5 rounded-r-lg leading-relaxed">
             🛡️ <strong class="text-slate-300">Protección L4-L5:</strong> ${ex.safety}
           </p>
 
-          <!-- Indicador de Último Peso Usado por el Perfil Activo -->
           <div class="flex items-center justify-between text-xs bg-slate-900/60 px-3 py-2 rounded-xl border border-slate-800/80">
             <span class="text-slate-300">${lastWeightDisplay}</span>
           </div>
 
-          <!-- Inputs grandes táctiles para anotar peso (kg) y notas -->
           <div class="flex items-center gap-2 pt-0.5">
             <div class="relative w-28 shrink-0">
               <input
@@ -1138,7 +1163,6 @@
         exerciseName
       };
 
-      // Añadir también al historial cronológico
       state.sharedData.weightHistory.unshift({
         id: `${Date.now()}_${exerciseId}`,
         profile: profileKey,
@@ -1149,7 +1173,6 @@
         date: entryDate
       });
 
-      // Mantener los últimos 150 registros en el historial
       if (state.sharedData.weightHistory.length > 150) {
         state.sharedData.weightHistory = state.sharedData.weightHistory.slice(0, 150);
       }
@@ -1162,7 +1185,7 @@
       showToast(`Guardado: ${weightVal} kg para ${pName}`, profileKey === 'p1' ? 'emerald' : 'violet');
     };
 
-    // 10. RENDERIZADO DE SECCIÓN FULL BODY L4-L5
+    // 11. RENDERIZADO DE SECCIÓN FULL BODY L4-L5
     window.selectFullBodyRoutine = function(routineKey) {
       state.selectedFullBody = routineKey;
       renderFullBodyView();
@@ -1171,18 +1194,20 @@
     function renderFullBodyView() {
       const btnA = document.getElementById('btn-fb-a');
       const btnB = document.getElementById('btn-fb-b');
-
-      if (state.selectedFullBody === 'fb_a') {
-        btnA.className = "py-2.5 px-3 rounded-2xl text-xs font-extrabold bg-emerald-500 text-slate-950 border border-emerald-400 transition text-center";
-        btnB.className = "py-2.5 px-3 rounded-2xl text-xs font-bold bg-slate-950/70 text-slate-300 border border-slate-800 hover:border-slate-700 transition text-center";
-      } else {
-        btnB.className = "py-2.5 px-3 rounded-2xl text-xs font-extrabold bg-emerald-500 text-slate-950 border border-emerald-400 transition text-center";
-        btnA.className = "py-2.5 px-3 rounded-2xl text-xs font-bold bg-slate-950/70 text-slate-300 border border-slate-800 hover:border-slate-700 transition text-center";
+      if (btnA && btnB) {
+        if (state.selectedFullBody === 'fb_a') {
+          btnA.className = "py-2.5 px-3 rounded-2xl text-xs font-extrabold bg-emerald-500 text-slate-950 border border-emerald-400 transition text-center";
+          btnB.className = "py-2.5 px-3 rounded-2xl text-xs font-bold bg-slate-950/70 text-slate-300 border border-slate-800 hover:border-slate-700 transition text-center";
+        } else {
+          btnB.className = "py-2.5 px-3 rounded-2xl text-xs font-extrabold bg-emerald-500 text-slate-950 border border-emerald-400 transition text-center";
+          btnA.className = "py-2.5 px-3 rounded-2xl text-xs font-bold bg-slate-950/70 text-slate-300 border border-slate-800 hover:border-slate-700 transition text-center";
+        }
       }
 
       const routine = FULL_BODY_ROUTINES[state.selectedFullBody];
       const profileLogs = state.sharedData.weightLogs[state.activeProfile] || {};
       const container = document.getElementById('fullbody-exercises-list');
+      if (!container) return;
 
       container.innerHTML = `
         <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 space-y-3">
@@ -1202,27 +1227,29 @@
       `;
     }
 
-    // 11. RENDERIZADO DE HISTORIAL Y CONFIGURACIÓN DE PERFILES
+    // 12. RENDERIZADO DE HISTORIAL Y CONFIGURACIÓN DE PERFILES
     window.renderHistoryView = function() {
       const p1Name = state.sharedData.profiles.p1?.name || 'Perfil 1';
       const p2Name = state.sharedData.profiles.p2?.name || 'Perfil 2';
 
       const in1 = document.getElementById('input-name-p1');
       const in2 = document.getElementById('input-name-p2');
-      if (document.activeElement !== in1) in1.value = p1Name;
-      if (document.activeElement !== in2) in2.value = p2Name;
+      if (in1 && document.activeElement !== in1) in1.value = p1Name;
+      if (in2 && document.activeElement !== in2) in2.value = p2Name;
 
       const activeName = state.activeProfile === 'p1' ? p1Name : p2Name;
       const badge = document.getElementById('badge-active-profile-history');
-      badge.textContent = `Viendo: ${activeName}`;
-      badge.className = state.activeProfile === 'p1'
-        ? "text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
-        : "text-xs font-bold px-3 py-1 rounded-full bg-violet-500/15 text-violet-400 border border-violet-500/30";
+      if (badge) {
+        badge.textContent = `Viendo: ${activeName}`;
+        badge.className = state.activeProfile === 'p1'
+          ? "text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+          : "text-xs font-bold px-3 py-1 rounded-full bg-violet-500/15 text-violet-400 border border-violet-500/30";
+      }
 
       const query = (document.getElementById('input-search-history')?.value || '').toLowerCase();
       const listEl = document.getElementById('history-records-list');
+      if (!listEl) return;
 
-      // Filtrar registros del perfil activo
       const profileRecords = (state.sharedData.weightHistory || []).filter(item => {
         if (item.profile !== state.activeProfile) return false;
         if (query && !item.exerciseName.toLowerCase().includes(query)) return false;
@@ -1255,7 +1282,7 @@
       `).join('');
     };
 
-    // 12. TEMPORIZADOR DE DESCANSO ENTRE SERIES
+    // 13. TEMPORIZADOR DE DESCANSO ENTRE SERIES
     let timerSeconds = 90;
     let timerInterval = null;
 
@@ -1268,6 +1295,7 @@
     function updateTimerUI() {
       const display = document.getElementById('timer-display');
       const btn = document.getElementById('btn-timer-toggle');
+      if (!display || !btn) return;
       display.textContent = formatTime(timerSeconds);
       if (timerSeconds <= 10 && timerSeconds > 0) {
         display.className = "text-base font-mono font-extrabold text-amber-400";
@@ -1318,9 +1346,10 @@
       updateTimerUI();
     };
 
-    // 13. NOTIFICACIONES TOAST VISUALES
+    // 14. NOTIFICACIONES TOAST VISUALES
     function showToast(message, type = 'emerald') {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
       const colors = {
         emerald: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
@@ -1338,7 +1367,7 @@
       }, 2600);
     }
 
-    // 14. RENDERIZADO INICIAL
+    // 15. RENDERIZADO INICIAL
     function renderAll() {
       renderProfileSelector();
       renderCalendarGrid();
@@ -1348,7 +1377,7 @@
     }
 
     renderAll();
-    initFirebase();
+    initFirebaseRealtime();
   </script>
 </body>
 </html>
